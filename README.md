@@ -18,4 +18,4 @@ For a YouTube video, just add `youtube: "<video id>"` instead of files.
 - `media/` holds compressed copies. Your original videos one folder up are untouched.
 
 ## Live site
-https://dkheady.github.io/sien-des/ (GitHub Pages, branch `main`). Every push to `main` updates it within a minute or two.
+https://sienone.com/ (GitHub Pages, branch `main`). Every push to `main` updates it within a minute or two.
