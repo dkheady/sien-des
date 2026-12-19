@@ -1,0 +1,6 @@
+# local-only helpers, not part of the live site
+first-look.html
+js/first-look.js
+js/camera3d.js
+phone-preview.html
+preview.bat
