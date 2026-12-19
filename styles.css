@@ -387,9 +387,9 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
 .lightbox[open] { display: grid; grid-template-rows: auto 1fr auto; padding: 16px var(--pad) 24px; gap: 14px; }
 .lb-close { justify-self: end; font-family: var(--mono); font-size: 12px; text-transform: uppercase; padding: 10px 14px; border: 1px solid rgba(235,229,218,.3); border-radius: 999px; }
 .lb-close:hover { background: var(--cream); color: var(--ink); }
-.lb-body { min-height: 0; display: grid; place-items: center; }
+.lb-body { min-height: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; }
 .lb-body video, .lb-body iframe { max-width: 100%; max-height: 100%; border-radius: 12px; background: #000; }
-.lb-body iframe { width: min(100%, 160vh); aspect-ratio: 16/9; border: 0; height: auto; }
+.lb-body iframe { width: min(100%, calc((100vh - 170px) * 16 / 9)); aspect-ratio: 16/9; border: 0; height: auto; }
 .lb-meta { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: baseline; }
 .lb-meta h4 { font-size: 24px; letter-spacing: -.03em; }
 .lb-meta p { color: var(--muted-dark); }
