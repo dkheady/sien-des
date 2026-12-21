@@ -126,6 +126,25 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
 .hero-meta { display: flex; gap: 22px; flex-wrap: wrap; border-top: 1px solid rgba(20,19,16,.18); padding-top: 16px; }
 
+/* iPhone + camera sliding into the hero, linking to the Services page */
+.hero { position: relative; overflow: clip; }
+.hero-top { position: relative; }
+.hero-kit { position: absolute; right: 0; bottom: -26px; width: min(29vw, 500px); aspect-ratio: 1 / .86; z-index: 1; }
+.hero-kit img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.kit-cam { position: absolute; right: 0; top: 0; width: 80%; filter: drop-shadow(0 26px 26px rgba(20,19,16,.32)); animation: kit-cam 1.5s .75s cubic-bezier(.16,.84,.28,1) backwards; }
+.kit-phone { position: absolute; left: 0; top: 14%; width: 33%; filter: drop-shadow(0 26px 24px rgba(20,19,16,.38)); animation: kit-phone 1.5s 1.05s cubic-bezier(.16,.84,.28,1) backwards; }
+.kit-cam img { animation: kit-float 6s 2.3s ease-in-out infinite; } .kit-phone img { animation: kit-float 5s 2.6s ease-in-out infinite; }
+@keyframes kit-cam { from { transform: translateX(75vw) rotate(26deg); } }
+@keyframes kit-phone { from { transform: translate(60vw, 40vh) rotate(-38deg); } }
+@keyframes kit-float { 50% { transform: translateY(-9px) rotate(-.8deg); } }
+.kit-label { position: absolute; right: 0; bottom: 0; display: inline-flex; width: max-content; white-space: nowrap; gap: 0 8px; padding: 12px 18px; border-radius: 999px; background: var(--accent); color: #141310; font-size: 15px; font-weight: 500; animation: kit-label .6s 2s backwards; transition: background .3s, color .3s; }
+.kit-label b { font-weight: 700; } .kit-label i { font-style: normal; }
+.hero-kit:hover .kit-label { background: var(--ink); color: var(--cream); }
+@keyframes kit-label { from { opacity: 0; transform: translateY(14px); } }
+.svc-more { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: clamp(28px, 5vw, 60px) var(--pad); font-weight: 700; font-size: clamp(36px, 6.4vw, 100px); line-height: 1; letter-spacing: -.05em; border-top: 1px solid rgba(235,229,218,.16); transition: background .4s, color .4s; }
+.svc-more i { font-style: normal; color: var(--accent); transition: transform .4s cubic-bezier(.6,0,.2,1), color .4s; }
+.svc-more:hover { background: var(--accent); color: #141310; } .svc-more:hover i { transform: translate(8px,-8px); color: inherit; }
+
 /* STATEMENT */
 .statement { padding: clamp(100px, 18vh, 200px) var(--pad); border-radius: 28px 28px 0 0; }
 .statement-inner { max-width: 1100px; margin-left: auto; display: grid; gap: 28px; }
@@ -401,6 +420,7 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
 /* RESPONSIVE */
 @media (max-width: 900px) {
   .nav-links { display: none; }
+  .hero-top { display: contents; } .hero-foot { order: 1; } .hero-kit { order: 2; position: relative; right: auto; bottom: auto; align-self: center; width: min(82vw, 380px, 38svh); } .hero-meta { order: 3; }
   .section-head, .about, .faq { grid-template-columns: 1fr; }
   .featured .card { grid-column: span 12 !important; }
   .featured .card:nth-child(6) .media { aspect-ratio: 4 / 5; }
@@ -436,7 +456,7 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
   .gap-frame .reel-h { display: none; }
   .gap-frame .reel-v { display: block; }
   .gw { font-size: 17vw; }
-  .gap-words { flex-direction: column; gap: 46svh; }
+  .gap-words { flex-direction: column; }
 }
 @media (max-width: 560px) {
   .btn-dark.wa-link:not(.btn-xl) { padding: 10px 14px; font-size: 14px; }
@@ -447,6 +467,7 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
   .nav-right { gap: 8px; }
   .sound { width: 36px; height: 34px; }
   .archive { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .archive .tags { left: 8px; right: 8px; top: 8px; } .archive .tag { font-size: 9px; letter-spacing: 0; padding: 4px 6px; white-space: nowrap; }
   .archive .card .info { flex-direction: column; gap: 2px; }
   .faq-list details > div { grid-template-columns: 1fr; gap: 0; }
   .faq-list details p { padding-bottom: 14px; }
@@ -454,5 +475,6 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
 }
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }
+  .hero-kit * { animation: none !important; }
   * { transition-duration: .01ms !important; }
 }

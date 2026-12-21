@@ -245,18 +245,25 @@ function onScroll() {
   // gap: full-bleed reel zooms out into a framed card, words slide in
   const gp = ease(clamp(progress(gap) / 0.75));
   const vw = innerWidth;
-  const mobile = vw < 900;
-  const targetW = mobile ? vw * 0.5 : Math.min(vw * 0.22, 440);
-  gapWords.style.gap = mobile ? "" : targetW + vw * 0.05 + "px";
-  const targetH = mobile ? targetW * (16 / 9) : targetW * (9 / 16);
-  const fullH = mobile ? vh : vh;
+  const mobile = vw <= 900;
+  // Same space on both sides of the footage, and the whole line centred on the page.
+  const space = mobile ? 22 : vw * 0.03;
+  let targetW = Math.min(vw * 0.22, 440), targetH = targetW * (9 / 16), dx = 0, dy = 0;
+  if (mobile) {
+    const top = 70, bottom = vh * 0.07 + gapCaption.offsetHeight + 20; // room for the menu and the caption
+    targetH = Math.min(vw * 0.5 * (16 / 9), vh - top - bottom - 2 * (gwL.offsetHeight + space));
+    targetW = targetH * (9 / 16);
+    dy = (top - bottom) / 2;
+  } else dx = (gwL.offsetWidth - gwR.offsetWidth) / 2;
+  gapWords.style.gap = (mobile ? targetH : targetW) + 2 * space + "px";
   gapFrame.style.width = lerp(vw, targetW, gp) + "px";
-  gapFrame.style.height = lerp(fullH, Math.min(targetH, vh * 0.62), gp) + "px";
+  gapFrame.style.height = lerp(vh, targetH, gp) + "px";
+  gapFrame.style.transform = `translate(calc(-50% + ${dx * gp}px), calc(-50% + ${dy * gp}px))`;
   gapFrame.style.borderRadius = lerp(0, 18, gp) + "px";
   const wo = clamp((gp - 0.35) / 0.5);
   if (mobile) {
-    gwL.style.transform = `translateY(${lerp(-40, 0, wo)}vh)`;
-    gwR.style.transform = `translateY(${lerp(40, 0, wo)}vh)`;
+    gwL.style.transform = `translateY(calc(${dy}px + .015em + ${lerp(-40, 0, wo)}vh))`;
+    gwR.style.transform = `translateY(calc(${dy}px + .015em + ${lerp(40, 0, wo)}vh))`;
   } else {
     gwL.style.transform = `translateX(${lerp(-60, 0, wo)}vw)`;
     gwR.style.transform = `translateX(${lerp(60, 0, wo)}vw)`;

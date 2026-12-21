@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Services — sien.des</title>
+  <meta name="description" content="iPhone shoots, camera shoots, video editing and motion graphics by sien.des, based in Penang. See what each one is for and message me on WhatsApp." />
+  <meta property="og:title" content="Services — sien.des" />
+  <meta property="og:description" content="iPhone shoots, camera shoots, video editing and motion graphics in Penang." />
+  <meta property="og:image" content="https://sienone.com/media/poster/carte-eco-horizon.jpg" />
+  <meta property="og:url" content="https://sienone.com/services.html" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141310'/%3E%3Ccircle cx='46' cy='46' r='6' fill='%23ff5a1f'/%3E%3Ctext x='12' y='44' font-family='Arial' font-weight='700' font-size='34' fill='%23ebe5da'%3Es%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="services.css" />
+</head>
+<body class="sp">
+  <div class="glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav on-dark" id="top">
+    <a href="index.html" class="logo" data-sfx>sien<span>.</span>des</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="index.html#work" data-sfx>Work</a>
+      <a href="services.html" aria-current="page" data-sfx>Services</a>
+      <a href="index.html#about" data-sfx>About</a>
+      <a href="index.html#faq" data-sfx>FAQ</a>
+    </nav>
+    <div class="nav-right">
+      <a class="btn btn-dark" data-wa="a video project" href="#" data-sfx>WhatsApp me <span class="arrow">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="sp-hero">
+      <div class="sp-copy">
+        <h1>Shot on iPhone.<br>Ready to post.</h1>
+        <p class="sp-lead">I turn up with an iPhone, catch the moments as they happen, and hand you a finished video with the cut, colour, sound and captions done.</p>
+        <div class="sp-cta">
+          <a class="btn btn-light btn-xl" data-wa="an iPhone shoot" href="#" data-sfx>Ask about an iPhone shoot <span class="arrow">↗</span></a>
+          <a class="sp-link" href="#others" data-sfx>See my other services</a>
+        </div>
+      </div>
+      <button class="sp-phone" data-film="carte-setia-fontaines" data-sfx aria-label="Play Carte Kitchen, Setia Fontaines">
+        <span class="sp-screen">
+          <video muted loop playsinline preload="metadata" poster="media/poster/carte-setia-fontaines.jpg" data-src="media/loop/carte-setia-fontaines.mp4"></video>
+          <span class="sp-island"></span>
+          <span class="sp-cap"><b>Carte Kitchen, Setia Fontaines</b>Shot on iPhone and edited by me</span>
+          <span class="sp-play">▶</span>
+        </span>
+      </button>
+    </section>
+
+    <section class="sp-pick" aria-label="Find the right service">
+      <h2>Which one do you need?</h2>
+      <ul id="pick"></ul>
+    </section>
+
+    <section class="sp-iphone" id="iphone">
+      <div class="sp-head">
+        <h2>Why an iPhone shoot works</h2>
+        <p>For events, homes, travel and social content, a phone gets closer to the moment than a big camera rig. For bigger productions, I'll tell you upfront if we need more gear.</p>
+      </div>
+      <ul class="sp-why">
+        <li><b>Fast</b>No long set-up. I can start filming as soon as something happens.</li>
+        <li><b>Discreet</b>People relax in front of a phone, so the moments look real.</li>
+        <li><b>Made for the feed</b>Vertical or landscape, with Chinese and English captions if you need them.</li>
+      </ul>
+      <div class="sp-films" id="films"></div>
+    </section>
+
+    <section class="sp-others" id="others">
+      <div class="sp-head"><h2>Other ways I can help</h2></div>
+      <div id="services"></div>
+    </section>
+
+    <section class="sp-how">
+      <div class="sp-head"><h2>How it works</h2></div>
+      <ol>
+        <li><b>Message me</b>Tell me what the video is for and send a reference you like.</li>
+        <li><b>Get a quote</b>We agree on the price and a delivery date before I start.</li>
+        <li><b>I shoot, or you send clips</b>I come to you, or you share the footage you already have.</li>
+        <li><b>Get your video</b>Short social edits are usually ready in a few days. Longer films take longer.</li>
+      </ol>
+    </section>
+
+    <section class="sp-end">
+      <h2>Not sure which one fits?</h2>
+      <p>Send me a message with your idea and I'll tell you what makes sense.</p>
+      <a class="btn btn-light btn-xl" data-wa="a video project, but I'm not sure which service fits" href="#" data-sfx>Message me on WhatsApp <span class="arrow">↗</span></a>
+      <p class="sp-contact"><a href="mailto:sienzone1branding@gmail.com">sienzone1branding@gmail.com</a><a href="tel:+60126497601">+60 12-649 7601</a></p>
+    </section>
+  </main>
+
+  <footer class="sp-foot"><span>© <span id="year"></span> sien.des</span><a href="index.html">Back to homepage</a></footer>
+
+  <dialog class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose" aria-label="Close">Close ✕</button>
+    <div class="lb-body" id="lbBody"></div>
+    <div class="lb-meta" id="lbMeta"></div>
+  </dialog>
+  <script type="module" src="js/services-page.js"></script>
+</body>
+</html>

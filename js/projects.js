@@ -22,6 +22,8 @@ export const projects = [
   { slug: "hong-kong", title: "Hong Kong", type: "Travel reel", credit: "iphone", featured: 5 },
   { slug: "hangar-day", title: "Supercar Event, Subang Airport", type: "Event film", credit: "both", featured: 6, vertical: true },
 
+  { slug: "carte-setia-fontaines", title: "Carte Kitchen, Setia Fontaines", type: "Home tour", credit: "iphone", vertical: true },
+  { slug: "carte-eco-horizon", title: "Carte Kitchen, Eco Horizon", type: "Home tour", credit: "iphone" },
   { slug: "kopitan", title: "Kopitan Classic", type: "F&B commercial", credit: "edit" },
   { slug: "tang-xiao-long", title: "唐小龙 Tang Xiao Long", type: "Restaurant promo", credit: "edit" },
   { slug: "stramax", title: "Stramax", type: "Property tour", credit: "edit", vertical: true },
