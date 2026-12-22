@@ -251,6 +251,8 @@ journey.steps.forEach((b, i) =>
     lenis ? lenis.scrollTo(y, { duration: 1.6 }) : scrollTo({ top: y });
   })
 );
+// phones: start fetching the services pictures at the first scroll, so they are there on arrival
+if (isMobile) scrollY > 0 ? journey.preload() : addEventListener("scroll", journey.preload, { once: true, passive: true });
 window.__journey = journey;function progress(el) {
   const r = el.getBoundingClientRect();
   return clamp(-r.top / (el.offsetHeight - innerHeight));

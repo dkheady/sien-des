@@ -2,7 +2,7 @@
 // Pack "a" holds every 8th frame so scrubbing works early; pack "b" fills in the rest.
 
 // Phones: many small cropped pictures ([x, y, base64 webp]), unpacked ahead of the scroll so drawing never waits.
-// Pack "a" (every 8th) stays unpacked, so a fast flick always has something close. Call focus(i) as you move.
+// Packs b, c and d fill in the rest, first part of the scroll first. Pack "a" (every 8th) stays unpacked, so a fast flick always has something close. Call focus(i) as you move.
 const unpack = (blob) => window.createImageBitmap ? createImageBitmap(blob) : new Promise((ok, no) => {
   const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = URL.createObjectURL(blob);
 });
@@ -25,7 +25,8 @@ export function streamFrames(base, count, onFrame, { ahead = 14, behind = 4, atO
     }
   }
   const ready = (async () => {
-    for (const pack of ["a", "b"]) {
+    for (const pack of ["a", "b", "c", "d"]) {
+      if (dead) return;
       let data;
       try { data = await (await fetch(`${base}-${pack}.json`)).json(); } catch (e) { continue; }
       for (const [i, [x, y, b64]] of Object.entries(data)) {

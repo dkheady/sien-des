@@ -1,7 +1,7 @@
 // The editing-app scene inside the services scroll. Scrolling moves the playhead:
 // V1 holds clips from different projects, V2 holds the stages of an edit.
 
-import { loopSrc } from "./media.js";
+import { clipSrc } from "./media.js";
 
 const CLIPS = ["wedding", "shenzhen", "kopitan", "hong-kong", "nexliving-marriott", "shuttergoat", "tang-xiao-long", "football-talk"];
 const STEPS = [
@@ -56,6 +56,7 @@ export function initNLE(root, { onChange } = {}) {
       <div class="nle-viewer">
         <div class="viewer-top mono"><span>Timeline 1</span><span data-tc>${tc(0)}</span></div>
         <div class="screen">
+          ${CLIPS.map(() => `<img alt="" decoding="async">`).join("")}
           <video muted loop playsinline preload="none"></video>
           <div class="title-card"><span class="mono tc-num">03 / 05</span><h3></h3></div>
           <p class="cap-demo"><b>剪到你想看完</b>Cut so you watch to the end</p>
@@ -85,7 +86,16 @@ export function initNLE(root, { onChange } = {}) {
   const q = (s) => root.querySelector(s), qa = (s) => [...root.querySelectorAll(s)];
   const track = q(".tl-track"), playhead = q(".playhead"), video = q("video"), screen = q(".screen"), view = q(".tl-view"), flash = q(".flash"), card = q(".title-card");
   const tcs = qa("[data-tc]"), titles = qa(".clip.title"), vids = qa(".clip.vid"), poolItems = qa(".pool-item");
-  let step = -1, clip = -1, live = false;
+  let step = -1, clip = -1, live = false, timer = 0;
+  // A still of every clip sits behind the video, so the viewer always shows footage while a clip loads.
+  const stills = qa(".screen img");
+  const prime = () => stills.forEach((im, i) => { if (!im.src) { im.src = `media/poster/${CLIPS[i]}.jpg`; im.decode?.().catch(() => {}); } });
+  video.addEventListener("playing", () => video.classList.add("on"));
+  function playClip(wait) {
+    clearTimeout(timer);
+    video.classList.remove("on"); video.pause();
+    timer = setTimeout(() => { if (live) { video.src = clipSrc(CLIPS[clip]); video.play().catch(() => {}); } }, wait);
+  }
 
   const restart = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
   function setStep(i) {
@@ -110,8 +120,8 @@ export function initNLE(root, { onChange } = {}) {
     clip = i;
     vids.forEach((t, k) => t.classList.toggle("sel", k === i));
     poolItems.forEach((t, k) => t.classList.toggle("sel", k === i));
-    video.poster = `media/poster/${CLIPS[i]}.jpg`;
-    if (live) { video.src = loopSrc(CLIPS[i]); video.play().catch(() => {}); }
+    stills.forEach((im, k) => im.classList.toggle("on", k === i));
+    if (live) playClip(120); // skip clips that are only being scrolled past
     restart(flash, "go");
   }
   function setProgress(p) {
@@ -129,8 +139,8 @@ export function initNLE(root, { onChange } = {}) {
   function setLive(on) { // only decode video while this scene is showing
     if (on === live) return;
     live = on;
-    if (on) { video.src = loopSrc(CLIPS[Math.max(0, clip)]); video.play().catch(() => {}); } else video.pause();
+    if (on) { prime(); playClip(0); } else { clearTimeout(timer); video.pause(); }
   }
   setProgress(0);
-  return { root, setProgress, setLive, vids, titles, lanes: qa(".clip"), view };
+  return { root, prime, setProgress, setLive, vids, titles, lanes: qa(".clip"), view };
 }

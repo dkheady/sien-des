@@ -1,7 +1,7 @@
 // The services section: one continuous scroll.
 // camera pulls apart > dive through the lens > clips land in the timeline > clips become shapes > shapes become a phone
 import { loadFrames, streamFrames } from "./frames.js";
-import { loopSrc } from "./media.js";
+import { loopSrc, clipSrc, fetchClips } from "./media.js";
 import { initNLE, CLIP_SLUGS } from "./services-nle.js";
 
 export const SERVICES = [
@@ -94,7 +94,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
   });
 
   /* ---------- layout ---------- */
-  let W = 1, H = 1, small = false, set = null, frames = null, drawn = -1, box = { x: 0, y: 0, s: 1 }, slots = [], bars = [], phoneRect = { x: 0, y: 0, w: 1, h: 1 }, near = false;
+  let W = 1, H = 1, small = false, set = null, frames = null, drawn = -1, box = { x: 0, y: 0, s: 1 }, slots = [], bars = [], phoneRect = { x: 0, y: 0, w: 1, h: 1 }, near = false, wantFrames = false, framesFor = "";
   function within(el) { // position inside the stage, ignoring transforms
     let x = 0, y = 0, e = el;
     while (e && e !== stage) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; }
@@ -105,7 +105,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
     const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
     camEl.width = Math.round(W * dpr); camEl.height = Math.round(H * dpr);
     const name = W / H < 0.9 ? (small ? "phone" : "tall") : "wide";
-    if (near && set !== SETS[name]) { frames?.drop(); frames = name === "phone" ? streamFrames("media/camera/phone", SETS.phone.n, kick) : loadFrames(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
+    if (wantFrames && framesFor !== name) { framesFor = name; frames?.drop(); frames = name === "phone" ? streamFrames("media/camera/phone", SETS.phone.n, kick) : loadFrames(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
     set = SETS[name];
     const s = Math.min(W / (set.w * set.fw), H / (set.h * set.fh)), spare = H - set.h * s;
     box = { s, x: (W - set.w * s) / 2, y: spare > 0 ? spare : spare / 2 };
@@ -121,9 +121,14 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
 
   /* ---------- 3D shapes, loaded when the section gets close ---------- */
   let shapes = null;
+  function preload() { // camera pictures, then the clips that come after it
+    if (wantFrames) return;
+    wantFrames = true; layout();
+    if (!reduced) frames.ready.then(() => fetchClips(CLIP_SLUGS));
+  }
   function prepare() {
     if (near) return;
-    near = true; set = null; layout();
+    near = true; preload(); nle.prime();
     import("./shapes.js").then((m) => { shapes = m.createShapes(shapesEl, { small: W < 900 }); shapes.resize(W, H); kick(); }).catch(() => {});
   }
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { prepare(); o.disconnect(); } }, { rootMargin: "200% 0px" }).observe(section);
@@ -240,7 +245,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
   function playIf(c, on) {
     if (on && !c.video && !reduced) {
       c.video = document.createElement("video");
-      Object.assign(c.video, { muted: true, loop: true, playsInline: true, src: loopSrc(c.slug) });
+      Object.assign(c.video, { muted: true, loop: true, playsInline: true, src: clipSrc(c.slug) });
       c.video.onloadedmetadata = () => { c.video.currentTime = Math.min(c.start, c.video.duration - 0.2); };
       c.video.onplaying = () => c.video.classList.add("on");
       c.el.append(c.video);
@@ -285,7 +290,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
 
   return {
     setProgress(v) { target = v; kick(); },
-    steps, jump: JUMP,
+    steps, jump: JUMP, preload,
     debug(v, t = 2) { target = p = v; prepare(); render(v, t); return { active, loaded: frames ? [...Array(frames.count).keys()].filter((i) => frames.get(i)).length : 0, shapes: !!shapes }; },
   };
 }
