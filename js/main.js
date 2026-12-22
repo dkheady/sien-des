@@ -83,10 +83,10 @@ const archiveEl = document.getElementById("archive");
 const filtersEl = document.getElementById("filters");
 
 function poster(p) {
-  return p.youtube ? `https://i.ytimg.com/vi/${p.youtube}/maxresdefault.jpg` : `media/poster/${p.slug}.jpg`;
+  return p.youtube && !p.preview ? `https://i.ytimg.com/vi/${p.youtube}/maxresdefault.jpg` : `media/poster/${p.slug}.jpg`;
 }
 function cardHTML(p) {
-  const loop = p.youtube ? "" : `<video muted loop playsinline preload="none" data-src="media/loop/${p.slug}.mp4"></video>`;
+  const loop = p.youtube && !p.preview ? "" : `<video muted loop playsinline preload="none" data-src="media/loop/${p.slug}.mp4"></video>`;
   return `
     <article class="card ${p.vertical ? "v" : "h"}" data-slug="${p.slug}" data-credit="${p.credit}" data-sfx tabindex="0" role="button" aria-label="Play ${p.title}">
       <div class="media">

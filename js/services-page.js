@@ -2,14 +2,14 @@
 import { WHATSAPP } from "./projects.js";
 import { sfx } from "./sfx.js";
 
-// every film that can be played on this page
+// every film that can be played on this page: [title, details, YouTube id if it is not in media/full]
 const FILMS = {
   "carte-setia-fontaines": ["Carte Kitchen, Setia Fontaines", "Home tour · Shot on iPhone & edited"],
   "carte-eco-horizon": ["Carte Kitchen, Eco Horizon", "Home tour · Shot on iPhone & edited"],
   "hong-kong": ["Hong Kong", "Travel reel · Shot on iPhone & edited"],
   shenzhen: ["Shenzhen", "China travel film · Shot on iPhone & edited"],
   "nexliving-marriott": ["Nexliving × Marriott", "Luxury residence film · Shot on iPhone & edited"],
-  wedding: ["Wedding", "Wedding film · Shot & edited by me"],
+  wedding: ["Wedding", "Wedding film · Shot & edited by me", "VEC22HfHwJc"],
   kopitan: ["Kopitan Classic", "F&B commercial · Edited by me"],
   "pc-clips": ["Tech Motion Graphic", "YouTube motion graphics"],
 };
@@ -71,8 +71,10 @@ const lb = $("#lightbox"), body = $("#lbBody");
 document.addEventListener("click", (e) => {
   const b = e.target.closest("[data-film]");
   if (!b) return;
-  const slug = b.dataset.film, [name, info] = FILMS[slug];
-  body.innerHTML = `<video src="media/full/${slug}.mp4" poster="media/poster/${slug}.jpg" controls autoplay playsinline></video>`;
+  const slug = b.dataset.film, [name, info, youtube] = FILMS[slug];
+  body.innerHTML = youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&rel=0" title="${name}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
+    : `<video src="media/full/${slug}.mp4" poster="media/poster/${slug}.jpg" controls autoplay playsinline></video>`;
   $("#lbMeta").innerHTML = `<h4>${name}</h4><p>${info}</p>`;
   lb.showModal();
 });

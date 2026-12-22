@@ -2,6 +2,7 @@
 // credit: "both" = shot & edited by me, "iphone" = shot on iPhone & edited by me,
 //         "edit" = edited by me, "motion" = motion graphics, "uni" = university project
 // vertical: true for 9:16 videos. youtube: a YouTube id instead of a local file.
+// preview: true if a YouTube video also has its own loop and poster in media/.
 
 export const WHATSAPP = "60126497601";
 export const WHATSAPP_TEXT = "Hi sien.des! I found your website and I'd like to talk about a video project.";
@@ -15,7 +16,7 @@ export const CREDIT_LABEL = {
 };
 
 export const projects = [
-  { slug: "wedding", title: "Wedding", type: "Wedding film", credit: "both", featured: 1 },
+  { slug: "wedding", title: "Wedding", type: "Wedding film", credit: "both", featured: 1, youtube: "VEC22HfHwJc", preview: true },
   { slug: "shenzhen", title: "Shenzhen", type: "China travel film", credit: "iphone", featured: 2 },
   { slug: "nexliving-marriott", title: "Nexliving × Marriott", type: "Luxury residence film", credit: "iphone", featured: 3 },
   { slug: "edison", title: "Edison Signature Story", type: "Personal IP story", credit: "both", featured: 4, youtube: "XX1zKtTm9zI" },
@@ -25,7 +26,7 @@ export const projects = [
   { slug: "carte-setia-fontaines", title: "Carte Kitchen, Setia Fontaines", type: "Home tour", credit: "iphone", vertical: true },
   { slug: "carte-eco-horizon", title: "Carte Kitchen, Eco Horizon", type: "Home tour", credit: "iphone" },
   { slug: "kopitan", title: "Kopitan Classic", type: "F&B commercial", credit: "edit" },
-  { slug: "tang-xiao-long", title: "唐小龙 Tang Xiao Long", type: "Restaurant promo", credit: "edit" },
+  { slug: "tang-xiao-long", title: "唐小龙 Tang Xiao Long", type: "Restaurant promo", credit: "edit", youtube: "M4jFy348apc", preview: true },
   { slug: "stramax", title: "Stramax", type: "Property tour", credit: "edit", vertical: true },
   { slug: "the-collection-house", title: "The Collection House", type: "Property tour", credit: "edit", vertical: true },
   { slug: "penthouse-views", title: "Penthouse Views", type: "Property tour", credit: "edit", vertical: true },
