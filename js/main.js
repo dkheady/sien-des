@@ -138,6 +138,12 @@ document.querySelectorAll(".card").forEach((card) => {
     card.addEventListener("mouseleave", stop);
   }
 });
+// showreels only play while they are on screen
+const reelView = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) =>
+  isIntersecting && !lb.open ? v.play().catch(() => {}) : v.pause()));
+const reels = document.querySelectorAll("video[autoplay]");
+reels.forEach((v) => reelView.observe(v));
+
 if (!reduced) {
   document.querySelectorAll(".card").forEach((c) => (c.style.opacity = 0));
   inView(".card", (el) => {
@@ -157,10 +163,17 @@ function openProject(slug) {
     : `<video src="media/full/${p.slug}.mp4" poster="${poster(p)}" controls autoplay playsinline></video>`;
   lbMeta.innerHTML = `<h4>${p.title}</h4><p>${p.type} · ${CREDIT_LABEL[p.credit]}</p>`;
   lb.showModal();
+  document.querySelectorAll(".card.playing video").forEach((v) => v.pause()); // leave the device free for the full video
+  reels.forEach((v) => v.pause());
   lenis?.stop();
 }
 function closeLb() { lb.close(); }
-lb.addEventListener("close", () => { lbBody.innerHTML = ""; lenis?.start(); });
+lb.addEventListener("close", () => {
+  lbBody.innerHTML = "";
+  if (isMobile) document.querySelectorAll(".card.playing video").forEach((v) => v.play().catch(() => {}));
+  reels.forEach((v) => { reelView.unobserve(v); reelView.observe(v); }); // resumes the ones on screen
+  lenis?.start();
+});
 document.getElementById("lbClose").addEventListener("click", closeLb);
 lb.addEventListener("click", (e) => { if (e.target === lb || e.target === lbBody) closeLb(); });
 document.addEventListener("click", (e) => {
