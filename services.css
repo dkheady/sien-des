@@ -31,11 +31,11 @@ html:has(.sp) { scroll-behavior: smooth; scroll-padding-top: 90px; background: #
 .sp-cta .btn-xl { font-size: clamp(17px, 1.4vw, 20px); padding: 18px 26px; }
 .sp-link { padding: 12px 0; font-weight: 500; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--accent); }
 
-.sp-phone { height: min(74svh, 680px); aspect-ratio: 9 / 18.6; padding: 9px; border-radius: 52px; background: linear-gradient(120deg, #e9e6e0, #8d8982 22%, #cfcbc4 48%, #7b7771 74%, #d8d4cd); box-shadow: 0 0 0 1px rgba(255, 255, 255, .25), 0 40px 90px rgba(0, 0, 0, .65), 0 0 120px rgba(255, 90, 31, .22); transform: rotate(3deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+.sp-phone { height: min(74svh, 680px); position: relative; aspect-ratio: 7.83 / 16.3; padding: 0; border-radius: 17.9% / 8.6%; background: none; box-shadow: 0 40px 90px rgba(0, 0, 0, .65), 0 0 120px rgba(255, 90, 31, .22); transform: rotate(3deg); transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
 .sp-phone:hover { transform: rotate(0deg) translateY(-6px); }
-.sp-screen { position: relative; display: block; height: 100%; border-radius: 44px; overflow: hidden; border: 5px solid #050505; background: #050505; }
+.sp-screen { position: absolute; inset: 1.1% 2.6%; display: block; border-radius: 15.4% / 7.2%; overflow: hidden; background: #050505; }
+.phone-frame { position: absolute; left: 50%; top: 50%; height: 101.84%; aspect-ratio: 820 / 1660; transform: translate(-50%, -50%); background: url(media/phone/frame.webp) center / 100% 100% no-repeat; pointer-events: none; } /* rendered iPhone body, the screen area is see-through */
 .sp-screen video, .film video { width: 100%; height: 100%; object-fit: cover; }
-.sp-island { position: absolute; top: 11px; left: 50%; width: 29%; height: 24px; border-radius: 20px; background: #050505; transform: translateX(-50%); }
 .sp-cap { position: absolute; inset: auto 0 0; padding: 70px 18px 24px; text-align: left; font-size: 13px; line-height: 1.4; color: #e6e1d7; background: linear-gradient(transparent, rgba(0, 0, 0, .8)); }
 .sp-cap b { display: block; font-size: 15px; color: #fff; }
 .sp-play { position: absolute; left: 50%; top: 50%; width: 60px; height: 60px; margin: -30px; border-radius: 50%; display: grid; place-items: center; padding-left: 3px; background: rgba(235, 229, 218, .92); color: #141310; font-size: 17px; transition: transform .3s cubic-bezier(.3, .7, .4, 1.4), background .3s; }

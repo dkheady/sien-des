@@ -18,8 +18,8 @@ const JUMP = [0.15, 0.4, 0.57, 0.83, 0.95]; // where the side list scrolls to
 
 // final camera frame: lens centre and glass radius in frame pixels
 const SETS = {
-  wide: { n: 84, w: 1600, h: 900, fw: 0.76, fh: 0.82, lens: [835, 525, 136] },
-  tall: { n: 72, w: 810, h: 1440, fw: 0.9, fh: 0.92, lens: [440, 784, 131] },
+  wide: { n: 84, w: 1600, h: 900, fw: 0.88, fh: 0.82, lens: [800, 468, 163] },
+  tall: { n: 72, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129] },
 };
 // clips that fly past you, then the timeline clips that stay and land
 // only footage shot by sien.des flies past in the videography scene: [project, second the clip starts at, vertical crop]
@@ -69,6 +69,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
         <div class="ph-hearts"></div>
         <div class="ph-nav">${["home", "find", "plus", "play"].map((n) => icon(n, n === "play" ? "on" : "")).join("")}<i>s.</i></div>
       </div>
+      <span class="phone-frame"></span>
     </div>
     <p class="mono label-dark j-label">(What I can help with)</p>
     <div class="j-text">${SERVICES.map((s, i) => `
