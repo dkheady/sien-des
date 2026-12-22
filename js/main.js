@@ -242,7 +242,8 @@ const gwR = document.querySelector(".gw-r");
 const gapCaption = document.querySelector(".gap-caption");
 const statement = document.querySelector(".statement");
 const services = document.getElementById("services");
-let lastY = 0, lastWord = -1;
+const grain = document.querySelector(".grain");
+let lastY = 0, lastWord = -1, laidOut = false;
 const journey = initJourney(services, { reduced, onChange: () => { if (scrollY > 0) sfx.tick(1); } });
 journey.steps.forEach((b, i) =>
   b.addEventListener("click", () => {
@@ -275,7 +276,15 @@ function onScroll() {
     lastWord = lit;
   }
 
+  // services journey
+  journey.setProgress(progress(services));
+  const sv = services.getBoundingClientRect();
+  grain.style.display = isMobile && sv.top <= 0 && sv.bottom >= vh ? "none" : ""; // invisible on black, but costly to blend
+
   // gap: full-bleed reel zooms out into a framed card, words slide in
+  const gr = gap.getBoundingClientRect();
+  if (laidOut && (gr.top > vh * 1.5 || gr.bottom < -vh * 0.5)) return;
+  laidOut = true;
   const gp = ease(clamp(progress(gap) / 0.75));
   const vw = innerWidth;
   const mobile = vw <= 900;
@@ -303,15 +312,12 @@ function onScroll() {
   }
   gwL.style.opacity = gwR.style.opacity = wo;
   gapCaption.style.opacity = clamp((gp - 0.85) / 0.15);
-
-  // services journey
-  journey.setProgress(progress(services));
 }
 if (reduced) {
   scrubWords.forEach((w) => (w.style.opacity = 1));
 }
 (lenis ? (f) => lenis.on("scroll", f) : (f) => addEventListener("scroll", f, { passive: true }))(onScroll);
-addEventListener("resize", onScroll);
+addEventListener("resize", () => { laidOut = false; onScroll(); });
 onScroll();
 
 /* ---------- Footer ---------- */

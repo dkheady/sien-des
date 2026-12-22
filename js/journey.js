@@ -21,7 +21,7 @@ const JUMP = [0.15, 0.4, 0.57, 0.83, 0.95]; // where the side list scrolls to
 const SETS = {
   wide: { n: 84, w: 1600, h: 900, fw: 0.88, fh: 0.82, lens: [800, 468, 163] },
   tall: { n: 72, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129] },
-  small: { n: 36, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129] }, // phones: every second "tall" frame
+  phone: { n: 143, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129], px: 608 }, // the tall one with twice the frames, each 608px wide and cropped
 };
 // clips that fly past you, then the timeline clips that stay and land
 // only footage shot by sien.des flies past in the videography scene: [project, second the clip starts at, vertical crop]
@@ -102,10 +102,10 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
   }
   function layout() {
     W = stage.clientWidth; H = stage.clientHeight; small = W < 900;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
+    const dpr = Math.min(devicePixelRatio || 1, small ? 1.5 : 2);
     camEl.width = Math.round(W * dpr); camEl.height = Math.round(H * dpr);
-    const name = W / H < 0.9 ? (small ? "small" : "tall") : "wide";
-    if (near && set !== SETS[name]) { frames?.drop(); frames = (small ? streamFrames : loadFrames)(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
+    const name = W / H < 0.9 ? (small ? "phone" : "tall") : "wide";
+    if (near && set !== SETS[name]) { frames?.drop(); frames = name === "phone" ? streamFrames("media/camera/phone", SETS.phone.n, kick) : loadFrames(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
     set = SETS[name];
     const s = Math.min(W / (set.w * set.fw), H / (set.h * set.fh)), spare = H - set.h * s;
     box = { s, x: (W - set.w * s) / 2, y: spare > 0 ? spare : spare / 2 };
@@ -138,7 +138,11 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
     const k = camEl.width / W;
     g.clearRect(0, 0, camEl.width, camEl.height);
     g.imageSmoothingQuality = "high";
-    g.drawImage(frames.get(i), box.x * k, box.y * k, set.w * box.s * k, set.h * box.s * k);
+    const f = frames.get(i);
+    if (set.px) { // cropped picture: put it back where it sits in the full frame
+      const u = (set.w / set.px) * box.s * k;
+      g.drawImage(f.im, box.x * k + f.x * u, box.y * k + f.y * u, f.im.width * u, f.im.height * u);
+    } else g.drawImage(f, box.x * k, box.y * k, set.w * box.s * k, set.h * box.s * k);
   }
 
   /* ---------- one frame ---------- */
