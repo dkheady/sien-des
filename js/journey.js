@@ -1,6 +1,7 @@
 // The services section: one continuous scroll.
 // camera pulls apart > dive through the lens > clips land in the timeline > clips become shapes > shapes become a phone
-import { loadFrames } from "./frames.js";
+import { loadFrames, streamFrames } from "./frames.js";
+import { loopSrc } from "./media.js";
 import { initNLE, CLIP_SLUGS } from "./services-nle.js";
 
 export const SERVICES = [
@@ -20,6 +21,7 @@ const JUMP = [0.15, 0.4, 0.57, 0.83, 0.95]; // where the side list scrolls to
 const SETS = {
   wide: { n: 84, w: 1600, h: 900, fw: 0.88, fh: 0.82, lens: [800, 468, 163] },
   tall: { n: 72, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129] },
+  small: { n: 36, w: 810, h: 1440, fw: 0.94, fh: 0.92, lens: [405, 738, 129] }, // phones: every second "tall" frame
 };
 // clips that fly past you, then the timeline clips that stay and land
 // only footage shot by sien.des flies past in the videography scene: [project, second the clip starts at, vertical crop]
@@ -61,7 +63,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
         <div class="ph-top"><b>sien.des</b>${icon("heart")}${icon("send")}</div>
         <div class="ph-feed">${REELS.map((r) => `
           <div class="ph-reel">
-            <video muted loop playsinline preload="none" poster="media/poster/${r.slug}.jpg" data-src="media/loop/${r.slug}.mp4"></video>
+            <video muted loop playsinline preload="none" poster="media/poster/${r.slug}.jpg" data-src="${loopSrc(r.slug)}"></video>
             <div class="ph-meta"><p><i>s.</i><b>sien.des</b><em>Follow</em></p><p>${r.cap}</p><p class="ph-tag">♪ ${r.tag}</p></div>
           </div>`).join("")}</div>
         <div class="ph-side"><span class="ph-like">${icon("heart")}</span>${icon("talk")}${icon("send")}${icon("save")}</div>
@@ -102,8 +104,8 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
     W = stage.clientWidth; H = stage.clientHeight; small = W < 900;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     camEl.width = Math.round(W * dpr); camEl.height = Math.round(H * dpr);
-    const name = W / H < 0.9 ? "tall" : "wide";
-    if (near && set !== SETS[name]) { frames?.drop(); frames = loadFrames(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
+    const name = W / H < 0.9 ? (small ? "small" : "tall") : "wide";
+    if (near && set !== SETS[name]) { frames?.drop(); frames = (small ? streamFrames : loadFrames)(`media/camera/${name}`, SETS[name].n, () => { drawn = -1; kick(); }); }
     set = SETS[name];
     const s = Math.min(W / (set.w * set.fw), H / (set.h * set.fh)), spare = H - set.h * s;
     box = { s, x: (W - set.w * s) / 2, y: spare > 0 ? spare : spare / 2 };
@@ -128,7 +130,9 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
 
   function drawCamera(q) {
     if (!frames) return;
-    const i = frames.nearest(Math.round(lerp(0.07, 1, q) * (set.n - 1)));
+    const want = Math.round(lerp(0.07, 1, q) * (set.n - 1));
+    frames.focus?.(want);
+    const i = frames.nearest(want);
     if (i < 0 || i === drawn) return;
     drawn = i;
     const k = camEl.width / W;
@@ -232,7 +236,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
   function playIf(c, on) {
     if (on && !c.video && !reduced) {
       c.video = document.createElement("video");
-      Object.assign(c.video, { muted: true, loop: true, playsInline: true, src: `media/loop/${c.slug}.mp4` });
+      Object.assign(c.video, { muted: true, loop: true, playsInline: true, src: loopSrc(c.slug) });
       c.video.onloadedmetadata = () => { c.video.currentTime = Math.min(c.start, c.video.duration - 0.2); };
       c.video.onplaying = () => c.video.classList.add("on");
       c.el.append(c.video);
@@ -269,7 +273,7 @@ export function initJourney(section, { reduced = false, onChange } = {}) {
   }
   new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
-    if (visible) kick(); else { nle.setLive(false); setReel(-1); planes.forEach((c) => playIf(c, false)); }
+    if (visible) kick(); else { cancelAnimationFrame(raf); raf = 0; nle.setLive(false); setReel(-1); planes.forEach((c) => playIf(c, false)); }
   }).observe(stage);
   new ResizeObserver(layout).observe(stage);
   document.fonts?.ready.then(layout);

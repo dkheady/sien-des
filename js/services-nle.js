@@ -1,6 +1,8 @@
 // The editing-app scene inside the services scroll. Scrolling moves the playhead:
 // V1 holds clips from different projects, V2 holds the stages of an edit.
 
+import { loopSrc } from "./media.js";
+
 const CLIPS = ["wedding", "shenzhen", "kopitan", "hong-kong", "nexliving-marriott", "shuttergoat", "tang-xiao-long", "football-talk"];
 const STEPS = [
   { name: "Video Editing", desc: "Your footage or mine. I find the best moments and cut them into something people watch to the end.", tags: ["Selects", "Pacing", "Story"] },
@@ -109,7 +111,7 @@ export function initNLE(root, { onChange } = {}) {
     vids.forEach((t, k) => t.classList.toggle("sel", k === i));
     poolItems.forEach((t, k) => t.classList.toggle("sel", k === i));
     video.poster = `media/poster/${CLIPS[i]}.jpg`;
-    if (live) { video.src = `media/loop/${CLIPS[i]}.mp4`; video.play().catch(() => {}); }
+    if (live) { video.src = loopSrc(CLIPS[i]); video.play().catch(() => {}); }
     restart(flash, "go");
   }
   function setProgress(p) {
@@ -127,7 +129,7 @@ export function initNLE(root, { onChange } = {}) {
   function setLive(on) { // only decode video while this scene is showing
     if (on === live) return;
     live = on;
-    if (on) { video.src = `media/loop/${CLIPS[Math.max(0, clip)]}.mp4`; video.play().catch(() => {}); } else video.pause();
+    if (on) { video.src = loopSrc(CLIPS[Math.max(0, clip)]); video.play().catch(() => {}); } else video.pause();
   }
   setProgress(0);
   return { root, setProgress, setLive, vids, titles, lanes: qa(".clip"), view };

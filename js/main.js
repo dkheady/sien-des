@@ -2,12 +2,12 @@ import { animate, inView, stagger } from "motion";
 import Lenis from "lenis";
 import { projects, CREDIT_LABEL, WHATSAPP, WHATSAPP_TEXT } from "./projects.js";
 import { sfx } from "./sfx.js";
+import { isPhone as isMobile, loopSrc } from "./media.js";
 import { initJourney } from "./journey.js";
 import { initFaqArt } from "./faq.js";
 import { initFooterShader } from "./footer-shader.js";
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const isMobile = matchMedia("(max-width: 900px)").matches;
 if (reduced) document.documentElement.classList.add("reduced");
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -86,7 +86,7 @@ function poster(p) {
   return p.youtube && !p.preview ? `https://i.ytimg.com/vi/${p.youtube}/maxresdefault.jpg` : `media/poster/${p.slug}.jpg`;
 }
 function cardHTML(p) {
-  const loop = p.youtube && !p.preview ? "" : `<video muted loop playsinline preload="none" data-src="media/loop/${p.slug}.mp4"></video>`;
+  const loop = p.youtube && !p.preview ? "" : `<video muted loop playsinline preload="none" data-src="${loopSrc(p.slug)}"></video>`;
   return `
     <article class="card ${p.vertical ? "v" : "h"}" data-slug="${p.slug}" data-credit="${p.credit}" data-sfx tabindex="0" role="button" aria-label="Play ${p.title}">
       <div class="media">
@@ -122,7 +122,19 @@ filtersEl.addEventListener("click", (e) => {
   if (!reduced) animate(shown, { opacity: [0, 1], transform: ["translateY(16px)", "translateY(0)"] }, { delay: stagger(0.04), duration: 0.5 });
 });
 
-// hover / in-view preview loops
+// hover / in-view preview loops. On phones they wait until scrolling settles, two at most.
+const inSight = new Map(); // card -> { play, stop }
+let settleTimer = 0;
+function settle() {
+  if (lb.open) return;
+  const off = (c) => { const r = c.getBoundingClientRect(); return Math.abs(r.top + r.height / 2 - innerHeight / 2); };
+  [...inSight.keys()].sort((a, b) => off(a) - off(b)).forEach((c, i) => {
+    const on = c.classList.contains("playing");
+    if (i < 2) { if (!on) inSight.get(c).play(); } else inSight.get(c).stop();
+  });
+}
+const settleSoon = () => { clearTimeout(settleTimer); settleTimer = setTimeout(settle, 250); };
+if (isMobile) addEventListener("scroll", settleSoon, { passive: true });
 document.querySelectorAll(".card").forEach((card) => {
   const v = card.querySelector("video");
   if (!v) return;
@@ -132,7 +144,7 @@ document.querySelectorAll(".card").forEach((card) => {
   };
   const stop = () => { v.pause(); card.classList.remove("playing"); };
   if (isMobile) {
-    inView(card, () => { play(); return stop; }, { amount: 0.6 });
+    inView(card, () => { inSight.set(card, { play, stop }); settleSoon(); return () => { inSight.delete(card); stop(); }; }, { amount: 0.6 });
   } else {
     card.addEventListener("mouseenter", play);
     card.addEventListener("mouseleave", stop);
@@ -143,6 +155,14 @@ const reelView = new IntersectionObserver((es) => es.forEach(({ target: v, isInt
   isIntersecting && !lb.open ? v.play().catch(() => {}) : v.pause()));
 const reels = document.querySelectorAll("video[autoplay]");
 reels.forEach((v) => reelView.observe(v));
+// a showreel without a source yet (phones) loads as you scroll towards it
+const reelLoad = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
+  if (!isIntersecting) return;
+  reelLoad.unobserve(v);
+  v.src = v.dataset.src;
+}), { rootMargin: "100% 0px" });
+const watchReels = () => reels.forEach((v) => { if (!v.getAttribute("src")) reelLoad.observe(v); });
+scrollY > 0 ? watchReels() : addEventListener("scroll", watchReels, { once: true, passive: true });
 
 if (!reduced) {
   document.querySelectorAll(".card").forEach((c) => (c.style.opacity = 0));

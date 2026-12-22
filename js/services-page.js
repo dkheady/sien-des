@@ -1,6 +1,7 @@
 // Services page. Edit the lists below to change what it shows.
 import { WHATSAPP } from "./projects.js";
 import { sfx } from "./sfx.js";
+import { isPhone, loopSrc } from "./media.js";
 
 // every film that can be played on this page: [title, details, YouTube id if it is not in media/full]
 const FILMS = {
@@ -31,7 +32,7 @@ const SERVICES = [
 const $ = (s) => document.querySelector(s);
 const film = (slug, cls = "") => `
   <button class="film ${cls}" data-film="${slug}" data-sfx aria-label="Play ${FILMS[slug][0]}">
-    <video muted loop playsinline preload="none" poster="media/poster/${slug}.jpg" data-src="media/loop/${slug}.mp4"></video>
+    <video muted loop playsinline preload="none" poster="media/poster/${slug}.jpg" data-src="${loopSrc(slug)}"></video>
     <span class="sp-play">▶</span><span class="film-name">${FILMS[slug][0]}</span>
   </button>`;
 
@@ -61,7 +62,7 @@ document.querySelectorAll("[data-sfx]").forEach((el) => {
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
   const io = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting }) => {
     if (!isIntersecting) return v.pause();
-    if (!v.src) v.src = v.dataset.src;
+    if (!v.src) v.src = isPhone ? v.dataset.src.replace("media/loop/", "media/loop-m/") : v.dataset.src;
     v.play().catch(() => {});
   }), { threshold: 0.35 });
   document.querySelectorAll("video[data-src]").forEach((v) => io.observe(v));
