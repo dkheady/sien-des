@@ -1,6 +1,7 @@
 // Edit this list to add, remove or rename projects.
 // credit: "both" = shot & edited by me, "iphone" = shot on iPhone & edited by me,
 //         "edit" = edited by me, "motion" = motion graphics, "uni" = university project
+// also: a second credit, shown as an extra tag and counted in that filter too.
 // vertical: true for 9:16 videos. youtube: a YouTube id instead of a local file.
 // preview: true if a YouTube video also has its own loop and poster in media/.
 
@@ -23,6 +24,9 @@ export const projects = [
   { slug: "kopitan", title: "Kopitan Classic", type: "F&B commercial", credit: "edit", featured: 5 },
   { slug: "hangar-day", title: "Supercar Event, Subang Airport", type: "Event film", credit: "both", featured: 6, vertical: true },
 
+  { slug: "angel-story", title: "Angel's Personal Story", type: "Personal branding", credit: "iphone", also: "motion", vertical: true },
+  { slug: "angel-recruitment", title: "Angel's Recruitment Video", type: "Recruitment video", credit: "iphone", vertical: true },
+  { slug: "lo-sang-chicken", title: "捞生鸡 Lo Sang Chicken", type: "CNY restaurant ad", credit: "edit", vertical: true },
   { slug: "carte-setia-fontaines", title: "Carte Kitchen, Setia Fontaines", type: "Home tour", credit: "iphone", vertical: true },
   { slug: "carte-eco-horizon", title: "Carte Kitchen, Eco Horizon", type: "Home tour", credit: "iphone" },
   { slug: "hong-kong", title: "Hong Kong", type: "Travel reel", credit: "iphone" },

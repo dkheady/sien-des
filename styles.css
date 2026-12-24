@@ -177,6 +177,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .card .play { position: absolute; right: 12px; bottom: 12px; width: 46px; height: 46px; border-radius: 50%; background: var(--cream); color: var(--ink); display: grid; place-items: center; font-size: 14px; transform: scale(.7); opacity: 0; transition: all .35s cubic-bezier(.3,.7,.4,1.4); }
 .card:hover .play { transform: scale(1); opacity: 1; }
 .card .tags { position: absolute; left: 12px; top: 12px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 2; }
+.card .tags.also { top: auto; bottom: 12px; }
 .tag { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; padding: 5px 8px; border-radius: 6px; background: rgba(235,229,218,.92); color: var(--ink); backdrop-filter: blur(6px); }
 .tag.iphone { background: var(--ink); color: var(--cream); }
 .tag.both { background: var(--accent); color: #fff; }
@@ -470,7 +471,7 @@ details[open] .plus { transform: rotate(45deg); background: var(--ink); color: v
   .nav-right { gap: 8px; }
   .sound { width: 36px; height: 34px; }
   .archive { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .archive .tags { left: 8px; right: 8px; top: 8px; } .archive .tag { font-size: 9px; letter-spacing: 0; padding: 4px 6px; white-space: nowrap; }
+  .archive .tags { left: 8px; right: 8px; top: 8px; } .archive .tags.also { top: auto; bottom: 8px; } .archive .tag { font-size: 9px; letter-spacing: 0; padding: 4px 6px; white-space: nowrap; }
   .archive .card .info { flex-direction: column; gap: 2px; }
   .faq-list details > div { grid-template-columns: 1fr; gap: 0; }
   .faq-list details p { padding-bottom: 14px; }

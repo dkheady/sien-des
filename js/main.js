@@ -88,11 +88,12 @@ function poster(p) {
 function cardHTML(p) {
   const loop = p.youtube && !p.preview ? "" : `<video muted loop playsinline preload="none" data-src="${loopSrc(p.slug)}"></video>`;
   return `
-    <article class="card ${p.vertical ? "v" : "h"}" data-slug="${p.slug}" data-credit="${p.credit}" data-sfx tabindex="0" role="button" aria-label="Play ${p.title}">
+    <article class="card ${p.vertical ? "v" : "h"}" data-slug="${p.slug}" data-credit="${p.credit}${p.also ? " " + p.also : ""}" data-sfx tabindex="0" role="button" aria-label="Play ${p.title}">
       <div class="media">
         <img src="${poster(p)}" alt="" loading="lazy" />
         ${loop}
         <div class="tags"><span class="tag ${p.credit}">${CREDIT_LABEL[p.credit]}</span></div>
+        ${p.also ? `<div class="tags also"><span class="tag ${p.also}">${CREDIT_LABEL[p.also]}</span></div>` : ""}
         <span class="play">▶</span>
       </div>
       <div class="info"><h4>${p.title}</h4><p>${p.type}</p></div>
@@ -105,7 +106,7 @@ archiveEl.innerHTML = rest.map(cardHTML).join("");
 
 const filterDefs = [["all", "All"], ["both", "Shot & edited"], ["iphone", "Shot on iPhone"], ["edit", "Edited"], ["motion", "Motion graphics"], ["uni", "Uni project"]];
 filtersEl.innerHTML = filterDefs.map(([k, l], i) => {
-  const n = k === "all" ? rest.length : rest.filter((p) => p.credit === k).length;
+  const n = k === "all" ? rest.length : rest.filter((p) => p.credit === k || p.also === k).length;
   return n ? `<button class="filter" role="tab" data-f="${k}" aria-selected="${i === 0}" data-sfx>${l}<sup>${n}</sup></button>` : "";
 }).join("");
 filtersEl.addEventListener("click", (e) => {
@@ -115,7 +116,7 @@ filtersEl.addEventListener("click", (e) => {
   const f = b.dataset.f;
   const shown = [];
   archiveEl.querySelectorAll(".card").forEach((c) => {
-    const on = f === "all" || c.dataset.credit === f;
+    const on = f === "all" || c.dataset.credit.split(" ").includes(f);
     c.classList.toggle("hide", !on);
     if (on) shown.push(c);
   });
@@ -181,7 +182,7 @@ function openProject(slug) {
   lbBody.innerHTML = p.youtube
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${p.youtube}?autoplay=1&rel=0" title="${p.title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`
     : `<video src="media/full/${p.slug}.mp4" poster="${poster(p)}" controls autoplay playsinline></video>`;
-  lbMeta.innerHTML = `<h4>${p.title}</h4><p>${p.type} · ${CREDIT_LABEL[p.credit]}</p>`;
+  lbMeta.innerHTML = `<h4>${p.title}</h4><p>${p.type} · ${CREDIT_LABEL[p.credit]}${p.also ? " · " + CREDIT_LABEL[p.also] : ""}</p>`;
   lb.showModal();
   document.querySelectorAll(".card.playing video").forEach((v) => v.pause()); // leave the device free for the full video
   reels.forEach((v) => v.pause());
