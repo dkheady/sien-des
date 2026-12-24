@@ -3,7 +3,7 @@
 
 import { clipSrc } from "./media.js";
 
-const CLIPS = ["wedding", "shenzhen", "kopitan", "hong-kong", "nexliving-marriott", "shuttergoat", "tang-xiao-long", "football-talk"];
+const CLIPS = ["wedding", "shenzhen", "kopitan", "hong-kong", "nexliving-marriott", "shuttergoat", "recruitment-ad-wide", "football-talk"];
 const STEPS = [
   { name: "Video Editing", desc: "Your footage or mine. I find the best moments and cut them into something people watch to the end.", tags: ["Selects", "Pacing", "Story"] },
   { name: "Colour", desc: "Every shot graded to match, whether it came from an iPhone or a cinema camera.", tags: ["Grading", "Shot matching"] },
@@ -59,7 +59,6 @@ export function initNLE(root, { onChange } = {}) {
           ${CLIPS.map(() => `<img alt="" decoding="async">`).join("")}
           <video muted loop playsinline preload="none"></video>
           <div class="title-card"><span class="mono tc-num">03 / 05</span><h3></h3></div>
-          <p class="cap-demo"><b>剪到你想看完</b>Cut so you watch to the end</p>
           <div class="safe"></div><div class="flash"></div>
         </div>
         <div class="transport mono"><span>⏮</span><span>◀</span><span class="play">▶</span><span>▶▶</span><span>⏭</span><span class="tc-big" data-tc>${tc(0)}</span></div>

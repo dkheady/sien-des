@@ -25,12 +25,12 @@ const SETS = {
 };
 // clips that fly past you, then the timeline clips that stay and land
 // only footage shot by sien.des flies past in the videography scene: [project, second the clip starts at, vertical crop]
-const PASSING = [["hong-kong", 1, 0], ["hangar-day", 1, 1], ["wedding", 1, 0], ["shenzhen", 2, 1], ["nexliving-marriott", 1, 0], ["hangar-day", 2, 1], ["hong-kong", 2, 1], ["wedding", 2, 0], ["shenzhen", 1, 0], ["nexliving-marriott", 2, 1]];
+const PASSING = [["hangar-day", 1, 1], ["carte-eco-horizon", 1, 0], ["wedding", 1, 0], ["carte-setia-fontaines", 1, 1], ["nexliving-marriott", 1, 0], ["hangar-day", 2, 1], ["hong-kong", 2, 0], ["carte-setia-fontaines", 2, 1], ["shenzhen", 1, 0], ["carte-eco-horizon", 2, 0]];
 const START = [0, 1.6, 4.2];
 const REELS = [
-  { slug: "hangar-day", cap: "Supercar event at Subang Airport.", tag: "Event film" },
-  { slug: "penthouse-views", cap: "A penthouse in 30 seconds.", tag: "Property tour" },
-  { slug: "stramax", cap: "Walk in, look around, want to stay.", tag: "Property tour" },
+  { slug: "podcast", cap: "The part of the podcast worth clipping.", tag: "Podcast clip" },
+  { slug: "hillside-residence", cap: "Walk in, look around, want to stay.", tag: "Property tour" },
+  { slug: "football-7", cap: "Football talk, cut for the feed.", tag: "Football talk short" },
 ];
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

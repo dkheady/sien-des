@@ -303,9 +303,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .title-card.in h3, .title-card.in .tc-num { animation: titleIn .6s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes titleIn { from { opacity: 0; transform: translateY(14px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 0 0); } }
 .screen video, .screen img { filter: saturate(calc(.45 + var(--grade, 0) * .7)) contrast(calc(.86 + var(--grade, 0) * .18)) brightness(calc(1.08 - var(--grade, 0) * .06)); }
-.cap-demo { position: absolute; left: 0; right: 0; top: 34%; z-index: 2; text-align: center; color: #fff; font-weight: 700; font-size: clamp(13px, 1.5vw, 24px); text-shadow: 0 2px 14px rgba(0,0,0,.8); opacity: 0; transform: scale(.85); transition: all .35s cubic-bezier(.3,.7,.4,1.5); }
-.cap-demo b { display: block; font-size: 1.9em; line-height: 1.15; color: #ffe14d; }
-.screen[data-step="3"] .cap-demo { opacity: 1; transform: none; }
+/* captions stage: the title moves up so the captions in the footage can be read */
+.screen[data-step="3"] .title-card { bottom: auto; top: 8%; }
+.screen[data-step="3"] .title-card h3 { font-size: clamp(20px, 2.4vw, 40px); }
+.screen[data-step="3"]::after { background: linear-gradient(rgba(0,0,0,.6), transparent 45%); }
 .safe { position: absolute; inset: 5%; border: 1px dashed rgba(255,255,255,.14); pointer-events: none; z-index: 2; }
 .flash { position: absolute; inset: 0; background: #fff; opacity: 0; z-index: 3; pointer-events: none; }
 .flash.go { animation: flash .22s ease-out; }
